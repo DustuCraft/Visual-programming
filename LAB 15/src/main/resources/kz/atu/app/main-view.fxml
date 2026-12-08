@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<StackPane fx:id="rootPane" prefHeight="740.0" prefWidth="1240.0" styleClass="root-dark"
+           xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="kz.atu.app.controller.MainController">
+    <!-- 1. фон направления  2. затемнение  3. интерфейс -->
+    <ImageView fx:id="bgImage" managed="false" mouseTransparent="true"/>
+    <Region mouseTransparent="true" styleClass="bg-overlay"/>
+
+    <BorderPane>
+        <top>
+            <VBox>
+                <MenuBar>
+                    <Menu text="Файл">
+                        <MenuItem onAction="#onSave" text="Сохранить данные"/>
+                        <SeparatorMenuItem/>
+                        <MenuItem onAction="#onExit" text="Выход"/>
+                    </Menu>
+                    <Menu text="Справка">
+                        <MenuItem onAction="#onAbout" text="О программе"/>
+                    </Menu>
+                </MenuBar>
+                <VBox spacing="10">
+                    <padding><Insets bottom="12" left="24" right="24" top="16"/></padding>
+                    <Label styleClass="app-title" text="Планировщик путешествий"/>
+                    <Label styleClass="subtitle" text="Путёвки с отелем и планом поездки: достопримечательности, экскурсии, транспорт"/>
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <TextField fx:id="searchField" promptText="Поиск: название, город, страна, отель" HBox.hgrow="ALWAYS"/>
+                        <ComboBox fx:id="statusFilter" prefWidth="190.0"/>
+                        <Label fx:id="countLabel" styleClass="subtitle"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </top>
+
+        <center>
+            <HBox spacing="16">
+                <padding><Insets bottom="8" left="24" right="24" top="0"/></padding>
+
+                <VBox styleClass="glass" HBox.hgrow="ALWAYS">
+                    <TableView fx:id="tripTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colTitle" minWidth="150.0" prefWidth="200.0" text="Путёвка"/>
+                            <TableColumn fx:id="colPlace" minWidth="150.0" prefWidth="190.0" text="Направление"/>
+                            <TableColumn fx:id="colDates" minWidth="140.0" prefWidth="150.0" text="Даты"/>
+                            <TableColumn fx:id="colNights" minWidth="60.0" prefWidth="60.0" text="Ночей"/>
+                            <TableColumn fx:id="colStatus" minWidth="115.0" prefWidth="120.0" text="Статус"/>
+                            <TableColumn fx:id="colPrice" minWidth="100.0" prefWidth="110.0" text="Стоимость"/>
+                        </columns>
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+                    </TableView>
+                </VBox>
+
+                <VBox minWidth="330.0" prefWidth="330.0" maxWidth="330.0" spacing="6" styleClass="glass">
+                    <padding><Insets bottom="16" left="18" right="18" top="16"/></padding>
+                    <Label fx:id="detailStatus" styleClass="badge"/>
+                    <Label fx:id="detailTitle" minHeight="-Infinity" styleClass="card-title" wrapText="true"/>
+                    <Label fx:id="detailPlace" minHeight="-Infinity" styleClass="muted" wrapText="true"/>
+                    <Label fx:id="detailDates" minHeight="-Infinity" styleClass="muted" wrapText="true"/>
+                    <Label fx:id="detailHotel" minHeight="-Infinity" styleClass="hotel" wrapText="true">
+                        <VBox.margin><Insets top="8"/></VBox.margin>
+                    </Label>
+                    <Label styleClass="section" text="План поездки">
+                        <VBox.margin><Insets top="8"/></VBox.margin>
+                    </Label>
+                    <ListView fx:id="detailItems" VBox.vgrow="ALWAYS"/>
+                    <Label fx:id="detailTotal" styleClass="price">
+                        <VBox.margin><Insets top="6"/></VBox.margin>
+                    </Label>
+                    <Label fx:id="detailPerPerson" styleClass="muted"/>
+                </VBox>
+            </HBox>
+        </center>
+
+        <bottom>
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <padding><Insets bottom="18" left="24" right="24" top="8"/></padding>
+                <Button onAction="#onAdd" styleClass="btn-primary" text="＋ Добавить путёвку"/>
+                <Button fx:id="editButton" onAction="#onEdit" styleClass="btn-secondary" text="Изменить"/>
+                <Button fx:id="deleteButton" onAction="#onDelete" styleClass="btn-danger" text="Удалить"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="planButton" onAction="#onPlan" styleClass="btn-primary" text="Открыть план поездки →"/>
+            </HBox>
+        </bottom>
+    </BorderPane>
+</StackPane>

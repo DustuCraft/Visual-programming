@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<StackPane fx:id="rootPane" prefHeight="660.0" prefWidth="1060.0" styleClass="root-dark"
+           xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="kz.atu.app.controller.PlanController">
+    <ImageView fx:id="bgImage" managed="false" mouseTransparent="true"/>
+    <Region mouseTransparent="true" styleClass="bg-overlay"/>
+
+    <BorderPane>
+        <padding><Insets bottom="18" left="24" right="24" top="18"/></padding>
+
+        <top>
+            <VBox spacing="4">
+                <Label fx:id="headerTitle" styleClass="app-title"/>
+                <Label fx:id="headerPlace" styleClass="subtitle"/>
+                <VBox spacing="2" styleClass="glass">
+                    <padding><Insets bottom="10" left="16" right="16" top="10"/></padding>
+                    <VBox.margin><Insets bottom="10" top="10"/></VBox.margin>
+                    <Label styleClass="section" text="ОТЕЛЬ"/>
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <Label fx:id="hotelLabel" styleClass="hotel"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="hotelCost" styleClass="muted"/>
+                    </HBox>
+                </VBox>
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label styleClass="section" text="ПЛАН ПОЕЗДКИ"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <ComboBox fx:id="typeFilter" prefWidth="210.0"/>
+                    <Label fx:id="countLabel" styleClass="subtitle"/>
+                </HBox>
+            </VBox>
+        </top>
+
+        <center>
+            <VBox styleClass="glass">
+                <BorderPane.margin><Insets bottom="10" top="8"/></BorderPane.margin>
+                <TableView fx:id="itemTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colDate" minWidth="95.0" prefWidth="95.0" text="Дата"/>
+                        <TableColumn fx:id="colTime" minWidth="60.0" prefWidth="60.0" text="Время"/>
+                        <TableColumn fx:id="colType" minWidth="185.0" prefWidth="185.0" text="Тип"/>
+                        <TableColumn fx:id="colTitle" minWidth="250.0" prefWidth="260.0" text="Название"/>
+                        <TableColumn fx:id="colCost" minWidth="100.0" prefWidth="100.0" text="Стоимость"/>
+                        <TableColumn fx:id="colNotes" minWidth="180.0" prefWidth="240.0" text="Заметки"/>
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                    </columnResizePolicy>
+                </TableView>
+            </VBox>
+        </center>
+
+        <bottom>
+            <VBox spacing="10">
+                <HBox alignment="CENTER_LEFT" spacing="24" styleClass="glass">
+                    <padding><Insets bottom="10" left="16" right="16" top="10"/></padding>
+                    <VBox>
+                        <Label styleClass="muted" text="План (без отеля)"/>
+                        <Label fx:id="itemsTotal" styleClass="hotel"/>
+                    </VBox>
+                    <VBox>
+                        <Label styleClass="muted" text="Итого по путёвке"/>
+                        <Label fx:id="grandTotal" styleClass="price"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="perPerson" styleClass="muted"/>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Button onAction="#onAdd" styleClass="btn-primary" text="＋ Добавить пункт"/>
+                    <Button fx:id="editButton" onAction="#onEdit" styleClass="btn-secondary" text="Изменить"/>
+                    <Button fx:id="deleteButton" onAction="#onDelete" styleClass="btn-danger" text="Удалить"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button onAction="#onClose" styleClass="btn-secondary" text="Закрыть"/>
+                </HBox>
+            </VBox>
+        </bottom>
+    </BorderPane>
+</StackPane>
